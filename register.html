@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>ADALET BÜROSU - Yeni Müvekkil Kaydı</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Yeni Müvekkil Kayıt Sayfası" name="description">
+    <link href="img/favicon.ico" rel="icon">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Roboto:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('img/girissayfa.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .register-container {
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            background-color: #ffffff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .password-strength {
+            height: 5px;
+            margin-top: 5px;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        .password-strength.weak { background-color: #dc3545; width: 33%; }
+        .password-strength.medium { background-color: #ffc107; width: 66%; }
+        .password-strength.strong { background-color: #28a745; width: 100%; }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 register-container">
+                <div class="text-center mb-4">
+                    <h1 class="display-4 text-primary text-uppercase mb-2">ADALET</h1>
+                    <h4 class="text-secondary">Yeni Müvekkil Kayıt Formu</h4>
+                </div>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regName">
+                            <i class="fas fa-user mr-2"></i>Ad Soyad
+                        </label>
+                        <input type="text" class="form-control p-4" id="regName" placeholder="Adınızı ve soyadınızı girin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">
+                            <i class="fas fa-envelope mr-2"></i>E-posta Adresi
+                        </label>
+                        <input type="email" class="form-control p-4" id="regEmail" placeholder="E-posta adresinizi girin" required>
+                        <small class="form-text text-muted">Bu e-posta ile giriş yapacaksınız.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">
+                            <i class="fas fa-lock mr-2"></i>Şifre
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-control p-4" id="regPassword" placeholder="Şifrenizi oluşturun (en az 6 karakter)" required>
+                            <i class="fas fa-eye password-toggle" id="toggleRegPassword"></i>
+                        </div>
+                        <div id="passwordStrength" class="password-strength"></div>
+                        <small id="passwordStrengthText" class="form-text"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regConfirmPassword">
+                            <i class="fas fa-lock mr-2"></i>Şifre Tekrar
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-control p-4" id="regConfirmPassword" placeholder="Şifrenizi tekrar girin" required>
+                            <i class="fas fa-eye password-toggle" id="toggleRegConfirmPassword"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <label class="form-check-label" for="agreeTerms">
+                            <a href="#" class="text-primary">Kullanım şartlarını</a> ve <a href="#" class="text-primary">gizlilik politikasını</a> kabul ediyorum.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block py-3 mt-4">
+                        <i class="fas fa-user-plus mr-2"></i> Kayıt Ol ve Onayla
+                    </button>
+
+                    <div class="mt-3 text-center">
+                        <a href="login.html" class="text-primary small">
+                            <i class="fas fa-sign-in-alt mr-1"></i> Zaten Hesabınız Var mı? Giriş Yapın
+                        </a>
+                    </div>
+                </form>
+
+                <div id="registerMessage" class="mt-3 text-center d-none alert"></div>
+                
+                <div class="text-center mt-4">
+                    <a href="index.html" class="text-secondary small">
+                        <i class="fa fa-arrow-left mr-1"></i> Anasayfaya Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="js/login-main.js"></script>
+    <script>
+        // Password Strength Checker
+        document.getElementById('regPassword').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('passwordStrength');
+            const strengthText = document.getElementById('passwordStrengthText');
+            
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            strengthBar.className = 'password-strength';
+            if (strength <= 2) {
+                strengthBar.classList.add('weak');
+                strengthText.textContent = 'Şifre Gücü: Zayıf';
+                strengthText.className = 'form-text text-danger';
+            } else if (strength <= 4) {
+                strengthBar.classList.add('medium');
+                strengthText.textContent = 'Şifre Gücü: Orta';
+                strengthText.className = 'form-text text-warning';
+            } else {
+                strengthBar.classList.add('strong');
+                strengthText.textContent = 'Şifre Gücü: Güçlü';
+                strengthText.className = 'form-text text-success';
+            }
+        });
+
+        // Password Toggle for Register Password
+        document.getElementById('toggleRegPassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('regPassword');
+            const icon = this;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Password Toggle for Confirm Password
+        document.getElementById('toggleRegConfirmPassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('regConfirmPassword');
+            const icon = this;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+    </script>
+</body>
+</html>

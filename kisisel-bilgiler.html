@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>ADALET BÜROSU - Hesap Yönetimi</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Müvekkil Kişisel Bilgileri ve Profil Yönetimi" name="description">
+    <link href="img/favicon.ico" rel="icon">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('img/girissayfa.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+        }
+
+        .table-responsive .table td {
+            color: white !important;
+            background-color: rgba(0, 0, 0, 0.4) !important;
+            border-color: #6c757d !important;
+        }
+
+        .table-responsive .table thead th {
+            color: white !important;
+        }
+
+        .toggle-2fa {
+            width: 60px;
+            height: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .toggle-2fa input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 30px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: #28a745;
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-5">
+        <div class="container">
+            <h1 class="display-4 text-primary mb-5 text-center">Hesabınızı Yönetin</h1>
+            <div class="row px-3">
+                
+                <!-- SIDEBAR MENU -->
+                <div class="col-lg-3 pr-lg-5 mb-5 mb-lg-0">
+                    <div class="list-group shadow-sm" id="account-sidebar">
+                        <button class="list-group-item list-group-item-action active" data-target="dashboard">
+                            <i class="fas fa-tachometer-alt mr-2"></i> Dashboard
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="profil">
+                            <i class="fas fa-user mr-2"></i> Profil
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="email">
+                            <i class="fas fa-envelope mr-2"></i> E-posta
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="sifre">
+                            <i class="fas fa-lock mr-2"></i> Şifre
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="2fa">
+                            <i class="fas fa-shield-alt mr-2"></i> İki Faktörlü Doğrulama
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="kisisel-veriler">
+                            <i class="fas fa-download mr-2"></i> Kişisel Veriler
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="harici-girisler">
+                            <i class="fas fa-link mr-2"></i> Harici Girişler
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="randevularim">
+                            <i class="fas fa-calendar-check mr-2"></i> Randevularım
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="gecmis">
+                            <i class="fas fa-history mr-2"></i> Giriş Geçmişi
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="bildirimler">
+                            <i class="fas fa-bell mr-2"></i> Bildirim Ayarları
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="yardim">
+                            <i class="fas fa-question-circle mr-2"></i> Yardım ve Destek
+                        </button>
+                        <button class="list-group-item list-group-item-action" data-target="dondur">
+                            <i class="fas fa-pause-circle mr-2"></i> Hesabı Dondur
+                        </button>
+                        <button class="list-group-item list-group-item-action text-danger font-weight-bold" onclick="logout()">
+                            <i class="fas fa-sign-out-alt mr-2"></i> Çıkış Yap
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CONTENT AREA -->
+                <div class="col-lg-9 bg-white p-4 shadow-sm rounded">
+                    <div id="account-content-area"></div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="js/account-management.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

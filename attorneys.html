@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>ADALET BÜROSU - Avukatlarımız</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="img/favicon.ico" rel="icon">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Roboto:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .category-sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+        }
+
+        .category-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .category-item:hover {
+            background: #f8f9fa;
+            border-left-color: #667eea;
+        }
+
+        .category-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .subcategory-list {
+            display: none;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .subcategory-list.show {
+            display: block;
+        }
+
+        .subcategory-item {
+            padding: 8px 12px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .subcategory-item:hover {
+            background: #e9ecef;
+        }
+
+        .subcategory-item.active {
+            background: #764ba2;
+            color: white;
+        }
+
+        .attorney-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+
+        .attorney-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .attorney-list-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .attorney-list-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+
+        .attorney-list-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-right: 20px;
+            border: 3px solid #ddd;
+        }
+
+        .view-toggle {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .view-toggle button {
+            border: none;
+            background: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .view-toggle button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .pagination-container button {
+            padding: 8px 15px;
+            border: 1px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pagination-container button:hover:not(:disabled),
+        .pagination-container button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .pagination-container button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .sort-controls {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        table.attorney-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table.attorney-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        table.attorney-table th:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .sort-icon {
+            margin-left: 5px;
+        }
+
+        .text-truncate-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-3 bg-secondary d-none d-lg-block">
+                <a href="index.html" class="navbar-brand w-100 h-100 m-0 p-0 d-flex align-items-center justify-content-center">
+                    <h1 class="m-0 display-4 text-primary text-uppercase">ADALET</h1>
+                </a>
+            </div>
+            <div class="col-lg-9">
+                <div class="row bg-white border-bottom d-none d-lg-flex">
+                    <div class="col-lg-7 text-left">
+                        <div class="h-100 d-inline-flex align-items-center py-2 px-3">
+                            <i class="fa fa-envelope text-primary mr-2"></i>
+                            <small>info@adaletburosu.com.tr</small>
+                        </div>
+                        <div class="h-100 d-inline-flex align-items-center py-2 px-2">
+                            <i class="fa fa-phone-alt text-primary mr-2"></i>
+                            <small>+90 555 123 45 67</small>
+                        </div>
+                    </div>
+                </div>
+                <nav class="navbar navbar-expand-lg bg-white navbar-light p-0">
+                    <a href="index.html" class="navbar-brand d-block d-lg-none">
+                        <h1 class="m-0 display-4 text-primary text-uppercase">ADALET</h1>
+                    </a>
+                    <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                        <div class="navbar-nav mr-auto py-0">
+                            <a href="index.html" class="nav-item nav-link">ANASAYFA</a>
+                            <a href="about.html" class="nav-item nav-link">HAKKIMIZDA</a>
+                            <a href="attorneys.html" class="nav-item nav-link active">AVUKATLARIMIZ</a>
+                            <a href="contact.html" class="nav-item nav-link">İLETİŞİM</a>
+                        </div>
+                        <div id="user-action-container" class="d-none d-lg-flex align-items-center">
+                            <a href="login.html" class="btn btn-secondary mr-3">GİRİŞ YAP</a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="container-fluid bg-page-header" style="margin-bottom: 50px;">
+        <div class="container">
+            <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px">
+                <h3 class="display-3 text-white text-uppercase">UZMAN AVUKATLARIMIZ</h3>
+                <div class="d-inline-flex text-white">
+                    <p class="m-0 text-uppercase"><a class="text-white" href="index.html">Anasayfa</a></p>
+                    <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                    <p class="m-0 text-uppercase">Avukatlarımız</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h6 class="text-uppercase">Profesyonel Kadro</h6>
+                <h2 class="mb-3">Tecrübeli Avukatlarımız Sizin İçin</h2>
+                <p class="text-muted">Hukuk alanında uzman kadromuzla, her türlü hukuki danışmanlık ve dava hizmetini sunuyoruz.</p>
+            </div>
+
+            <div class="row">
+                <!-- LEFT SIDEBAR - CATEGORIES -->
+                <div class="col-lg-3">
+                    <div class="category-sidebar">
+                        <h5 class="mb-4"><i class="fas fa-filter mr-2"></i> Uzmanlık Alanları</h5>
+                        <div id="categoryAccordion">
+                            <!-- Categories will be loaded here dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT CONTENT - ATTORNEYS -->
+                <div class="col-lg-9">
+                    <!-- CONTROLS -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="view-toggle">
+                            <button id="gridViewBtn" class="active" title="Kart Görünümü">
+                                <i class="fas fa-th mr-1"></i> Kart
+                            </button>
+                            <button id="listViewBtn" title="Liste Görünümü">
+                                <i class="fas fa-list mr-1"></i> Liste
+                            </button>
+                            <button id="tableViewBtn" title="Tablo Görünümü">
+                                <i class="fas fa-table mr-1"></i> Tablo
+                            </button>
+                        </div>
+                        <div class="sort-controls">
+                            <label class="mb-0 mr-2"><i class="fas fa-sort-amount-down mr-1"></i> Sıralama:</label>
+                            <select id="sortSelect" class="form-control form-control-sm d-inline-block" style="width: auto;">
+                                <option value="rating-desc">En Yüksek Puan</option>
+                                <option value="rating-asc">En Düşük Puan</option>
+                                <option value="reviews-desc">En Çok Değerlendirilen</option>
+                                <option value="price-asc">Fiyat (Düşük-Yüksek)</option>
+                                <option value="price-desc">Fiyat (Yüksek-Düşük)</option>
+                                <option value="experience-desc">En Deneyimli</option>
+                                <option value="name-asc">İsim (A-Z)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- ATTORNEYS CONTAINER -->
+                    <div id="attorneysContainer">
+                        <!-- Attorneys will be loaded here -->
+                        <div class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Yükleniyor...</span>
+                            </div>
+                            <p class="mt-3 text-muted">Avukat profilleri yükleniyor...</p>
+                        </div>
+                    </div>
+
+                    <!-- PAGINATION -->
+                    <div class="pagination-container" id="paginationContainer">
+                        <!-- Pagination will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="container-fluid bg-secondary text-white pt-5 px-sm-3 px-md-5">
+        <div class="row pt-5">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <a href="index.html" class="navbar-brand">
+                    <h1 class="m-0 mt-n2 display-4 text-primary text-uppercase">ADALET</h1>
+                </a>
+                <p>Müvekkil odaklı hizmet anlayışımızla, hukuki süreçlerinizi şeffaf ve güvenilir bir şekilde yönetiyoruz.</p>
+                <div class="d-flex justify-content-start mt-4">
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="font-weight-semi-bold text-primary mb-4">Popüler Bağlantılar</h4>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white mb-2" href="index.html"><i class="fa fa-angle-right mr-2"></i>Anasayfa</a>
+                    <a class="text-white mb-2" href="about.html"><i class="fa fa-angle-right mr-2"></i>Hakkımızda</a>
+                    <a class="text-white mb-2" href="attorneys.html"><i class="fa fa-angle-right mr-2"></i>Avukatlarımız</a>
+                    <a class="text-white mb-2" href="team.html"><i class="fa fa-angle-right mr-2"></i>Kadromuz</a>
+                    <a class="text-white" href="contact.html"><i class="fa fa-angle-right mr-2"></i>İletişim</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="font-weight-semi-bold text-primary mb-4">Hızlı Bağlantılar</h4>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>SSS</a>
+                    <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Yardım</a>
+                    <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Kullanım Şartları</a>
+                    <a class="text-white mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Gizlilik</a>
+                    <a class="text-white" href="#"><i class="fa fa-angle-right mr-2"></i>Site Haritası</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="font-weight-semi-bold text-primary mb-4">Bülten Aboneliği</h4>
+                <p>Yasal gelişmelerden ve duyurulardan haberdar olmak için e-posta bültenimize kayıt olun.</p>
+                <div class="w-100">
+                    <div class="input-group">
+                        <input type="text" class="form-control border-0" style="padding: 25px;" placeholder="E-posta Adresiniz">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary px-4">Kayıt Ol</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row p-4 mt-5 mx-0" style="background: rgba(256, 256, 256, .05);">
+            <div class="col-md-6 text-center text-md-left mb-3 mb-md-0">
+                <p class="m-0 text-white">&copy; <a class="font-weight-bold" href="#">ADALET Hukuk Bürosu</a>. Tüm Hakları Saklıdır.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-right">
+                <p class="m-0 text-white">Tasarım: <a class="font-weight-bold" href="https://htmlcodex.com">HTML Codex</a></p>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="btn btn-primary px-3 back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="js/attorneys-display.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+<script src="js/attorneys-display.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

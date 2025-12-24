@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>ADALET BÜROSU - Admin Paneli</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="img/favicon.ico" rel="icon">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .admin-sidebar {
+            background: #2c3e50;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .admin-sidebar .nav-link {
+            color: #ecf0f1;
+            padding: 15px 20px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .admin-sidebar .nav-link:hover,
+        .admin-sidebar .nav-link.active {
+            background: #34495e;
+            border-left-color: #3498db;
+            color: white;
+        }
+
+        .admin-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- SIDEBAR -->
+            <div class="col-md-2 admin-sidebar">
+                <div class="text-center mb-4">
+                    <h3 class="text-white">ADMIN PANEL</h3>
+                    <p class="text-muted" id="adminName">-</p>
+                </div>
+               <nav class="nav flex-column">
+    <a class="nav-link active" href="#" data-section="dashboard">
+        <i class="fas fa-tachometer-alt mr-2"></i> Dashboard
+    </a>
+    <a class="nav-link" href="#" data-section="users">
+        <i class="fas fa-users mr-2"></i> Kullanıcılar
+    </a>
+    <a class="nav-link" href="#" data-section="appointments">
+        <i class="fas fa-calendar-check mr-2"></i> Randevular
+    </a>
+    
+    <!-- NEW ATTORNEY MANAGEMENT LINKS -->
+    <a class="nav-link" href="#" data-section="categories">
+        <i class="fas fa-folder mr-2"></i> Ana Kategoriler
+    </a>
+    <a class="nav-link" href="#" data-section="specializations">
+        <i class="fas fa-folder-open mr-2"></i> Uzmanlık Alanları
+    </a>
+    <a class="nav-link" href="#" data-section="attorneys">
+        <i class="fas fa-user-tie mr-2"></i> Avukat Profilleri
+    </a>
+    <a class="nav-link" href="#" data-section="reviews">
+        <i class="fas fa-star mr-2"></i> Değerlendirmeler
+    </a>
+    
+    <a class="nav-link" href="#" data-section="settings">
+        <i class="fas fa-cog mr-2"></i> Ayarlar
+    </a>
+    <a class="nav-link" href="index.html">
+        <i class="fas fa-home mr-2"></i> Ana Sayfa
+    </a>
+    <a class="nav-link text-danger" href="#" onclick="logout()">
+        <i class="fas fa-sign-out-alt mr-2"></i> Çıkış
+    </a>
+</nav>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="col-md-10 p-4">
+                <div class="admin-content" id="adminContent">
+                    <!-- Content will be loaded here dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="js/category-product-manager.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+    <script src="js/attorney-manager.js"></script>
+    <script src="js/attorney-manager-part2.js"></script>
+   
+</body>
+</html>
